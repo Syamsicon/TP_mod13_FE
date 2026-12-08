@@ -1,16 +1,46 @@
-# React + Vite
+# perancangan-pemrograman-fe (kondisi akhir Modul 11)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Frontend untuk project perancangan pemrograman, dibuat dengan **React + Vite**.
 
-Currently, two official plugins are available:
+## Prasyarat
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js (disarankan versi LTS terbaru) dan npm
+- Backend sudah jalan di `http://localhost:3001`
 
-## React Compiler
+## Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Pastikan backend sudah berjalan (PostgreSQL aktif, `npm run start:dev` di folder BE).
 
-## Expanding the Oxlint configuration
+2. Install dependency:
+   ```bash
+   npm install
+   ```
+3. Buat file `.env` dari template, lalu sesuaikan nilainya:
+   ```bash
+   cp .env.example .env
+   ```
+   Isi contoh:
+   ```
+   VITE_API_URL=http://localhost:3001
+   ```
+   > Di Vite, variabel env harus diawali `VITE_` agar bisa dibaca di kode lewat `import.meta.env`.
+4. Jalankan development server:
+   ```bash
+   npm run dev
+   ```
+   Buka http://localhost:5173
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Script
+
+| Perintah           | Fungsi                                  |
+| ------------------ | --------------------------------------- |
+| `npm run dev`      | Menjalankan dev server                  |
+| `npm run build`    | Build untuk production (folder `dist/`) |
+| `npm run preview`  | Preview hasil build secara lokal        |
+| `npm run lint`     | Mengecek kode dengan linter             |
+
+## Troubleshooting
+
+- **FE tidak bisa konek ke BE**: pastikan BE menyala di port 3001 dan nilai `VITE_API_URL` sudah benar. Restart `npm run dev` setelah mengubah `.env`.
+- **Error CORS**: pastikan `app.enableCors()` aktif di `main.ts` pada BE.
+- **Port 5173 sudah dipakai**: Vite akan otomatis pindah ke port lain, cek alamat yang tampil di terminal.
